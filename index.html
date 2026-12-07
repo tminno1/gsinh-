@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Merry Christmas Em Yêu ❤️</title>
+<title>Merry Christmas Boyy đẹp cấyy ❤️</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,471 +12,647 @@
 
 <style>
 /* ================== BIẾN & RESET ================== */
-:root{
-  --gold:   #ffd166;
-  --red:    #ff6b6b;
-  --cream:  #fff8ec;
-  --green1: #1f8a4c;
-  --green2: #2a9d8f;
-  --green3: #37b56b;
+:root {
+  --gold: #ffd700;
+  --gold-light: #fff8b0;
+  --bg-dark: #050510;
+  --glass: rgba(20, 20, 35, 0.6);
+  --glass-border: rgba(255, 215, 0, 0.3);
 }
 
-*{ box-sizing: border-box; }
-html, body{ margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-body{
+body {
   min-height: 100vh;
-  padding: 40px 16px 60px;
-  font-family: 'Quicksand', 'Segoe UI', Tahoma, sans-serif;
-  color: var(--cream);
-  background: radial-gradient(circle at 50% 0%, #1b2a4a 0%, #0b1224 55%, #05070f 100%);
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-dark);
+  color: #fff;
   overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-/* ================== TUYẾT RƠI ================== */
-#snow{ position: fixed; inset: 0; z-index: 1; pointer-events: none; }
-
-/* ================== TIM BAY ================== */
-.heart{
-  position: fixed; z-index: 2; pointer-events: none; opacity: 0;
-  animation-name: floatUp; animation-timing-function: linear;
-  animation-fill-mode: forwards; will-change: transform, opacity;
+/* ================== BACKGROUND EFFECTS ================== */
+.aurora {
+  position: fixed; inset: -50%;
+  background: 
+    radial-gradient(circle at 50% 50%, rgba(20, 50, 100, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 77, 109, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 40%);
+  animation: auroraMove 15s ease-in-out infinite alternate;
+  z-index: -2;
 }
-@keyframes floatUp{
-  0%   { opacity: 0; transform: translate(0, 0) scale(.5) rotate(0deg); }
-  12%  { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--drift, 0px), -85vh) scale(1.15) rotate(20deg); }
+@keyframes auroraMove {
+  0% { transform: rotate(0deg) scale(1); }
+  100% { transform: rotate(15deg) scale(1.2); }
 }
 
-/* ================== KHUNG CHÍNH ================== */
-.scene{ position: relative; z-index: 3; max-width: 720px; margin: 0 auto; text-align: center; }
+#snow { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 
-.title{
+/* Hạt sáng theo chuột */
+.cursor-particle {
+  position: fixed; pointer-events: none; width: 6px; height: 6px;
+  background: var(--gold); border-radius: 50%;
+  box-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold-light);
+  animation: fadeOut 1s ease-out forwards; z-index: 9999;
+}
+@keyframes fadeOut { to { opacity: 0; transform: scale(0) translateY(20px); } }
+
+/* ================== GIF TÌNH YÊU BAY LƠ LỬNG ================== */
+.floating-gif {
+  position: fixed; z-index: 5; pointer-events: none;
+  border-radius: 20px; opacity: 0.9;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+  mix-blend-mode: screen;
+}
+.gif-1 { top: 10%; left: 5%; width: 90px; animation: float1 4s ease-in-out infinite alternate; }
+.gif-2 { bottom: 15%; left: 8%; width: 100px; animation: float2 5s ease-in-out infinite alternate; }
+.gif-3 { top: 15%; right: 5%; width: 110px; animation: float3 4.5s ease-in-out infinite alternate; }
+.gif-4 { bottom: 10%; right: 8%; width: 90px; animation: float1 6s ease-in-out infinite alternate-reverse; }
+
+@keyframes float1 { from { transform: translateY(0) rotate(-10deg); } to { transform: translateY(-30px) rotate(10deg); } }
+@keyframes float2 { from { transform: translateY(0) rotate(10deg); } to { transform: translateY(-40px) rotate(-15deg); } }
+@keyframes float3 { from { transform: translateY(0) scale(1); } to { transform: translateY(-25px) scale(1.1); } }
+
+@media (max-width: 768px) {
+  .gif-1, .gif-4 { display: none; }
+  .gif-2 { width: 70px; bottom: 5%; left: 2%; }
+  .gif-3 { width: 80px; top: 5%; right: 2%; }
+}
+
+/* ================== MÀN HÌNH INTRO ================== */
+#intro-screen {
+  position: fixed; inset: 0; z-index: 999;
+  background: var(--bg-dark);
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+#intro-screen.hidden { opacity: 0; visibility: hidden; }
+
+.intro-text {
   font-family: 'Dancing Script', cursive;
-  font-size: clamp(42px, 9vw, 76px);
-  margin: 0 0 6px; color: var(--gold); letter-spacing: 1px;
-  text-shadow: 0 0 12px rgba(255,209,102,.55), 0 0 34px rgba(255,159,28,.35), 0 6px 24px rgba(0,0,0,.6);
-  animation: titleGlow 3s ease-in-out infinite;
+  font-size: 32px; color: var(--gold);
+  margin-bottom: 40px;
+  text-shadow: 0 0 10px rgba(255,215,0,0.5);
+  animation: pulseText 2s infinite alternate;
 }
-@keyframes titleGlow{
-  0%, 100%{ text-shadow: 0 0 12px rgba(255,209,102,.5), 0 0 34px rgba(255,159,28,.3), 0 6px 24px rgba(0,0,0,.6); }
-  50%     { text-shadow: 0 0 22px rgba(255,209,102,.9), 0 0 60px rgba(255,159,28,.6), 0 6px 24px rgba(0,0,0,.6); }
+@keyframes pulseText { from { opacity: 0.7; } to { opacity: 1; text-shadow: 0 0 20px var(--gold); } }
+
+.gift-box-wrapper {
+  position: relative; width: 150px; height: 150px;
+  cursor: pointer; animation: floatBox 3s ease-in-out infinite;
+}
+@keyframes floatBox { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+.gift-box {
+  position: absolute; bottom: 0; width: 100%; height: 100px;
+  background: linear-gradient(135deg, #a80000, #ff1a1a);
+  border-radius: 10px; box-shadow: 0 10px 30px rgba(255,0,0,0.4);
+}
+.gift-box::before {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 30px; height: 100%; background: var(--gold);
+}
+.gift-lid {
+  position: absolute; top: 0; width: 110%; left: -5%; height: 40px;
+  background: linear-gradient(135deg, #ff1a1a, #a80000);
+  border-radius: 5px; box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.gift-lid::before {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 30px; height: 100%; background: var(--gold);
+}
+.gift-bow {
+  position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+  width: 60px; height: 30px; background: var(--gold);
+  border-radius: 50% 50% 0 0; box-shadow: 0 0 15px var(--gold);
+}
+.gift-bow::after {
+  content: ''; position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
+  width: 20px; height: 20px; background: #fff; border-radius: 50%;
+}
+.gift-box-wrapper:hover .gift-lid { transform: translateY(-10px) rotate(-5deg); }
+
+/* ================== TRANG CHÍNH ================== */
+.scene {
+  position: relative; z-index: 10; width: 100%; max-width: 650px;
+  padding: 40px 20px; text-align: center;
+  display: none; opacity: 0; transition: opacity 1s ease;
+  flex-direction: column; align-items: center;
+}
+.scene.show { display: flex; opacity: 1; }
+
+.title {
+  font-family: 'Cinzel', serif; font-size: clamp(38px, 8vw, 64px); font-weight: 800;
+  background: linear-gradient(to bottom, #fff, var(--gold), #b8860b);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.5));
+  margin-bottom: 5px; letter-spacing: 2px;
+}
+.subtitle {
+  font-size: clamp(14px, 3vw, 18px); color: #a0b0d0;
+  letter-spacing: 1px; margin-bottom: 20px; font-weight: 300;
 }
 
-.subtitle{
-  margin: 0 0 10px; font-size: clamp(14px, 3.4vw, 18px);
-  color: #cdd9f0; letter-spacing: .5px;
+.tree-and-gif {
+  position: relative; width: 100%; display: flex;
+  justify-content: center; align-items: flex-end; margin-bottom: 20px;
 }
 
-/* ================== CÂY THÔNG ================== */
-.tree{ position: relative; width: 280px; height: 360px; margin: 18px auto 0; }
-.layer{
-  position: absolute; left: 50%; width: 0; height: 0; transform: translateX(-50%);
-  border-left: solid transparent; border-right: solid transparent;
-  border-bottom-style: solid; filter: drop-shadow(0 8px 18px rgba(0,0,0,.45));
+.fun-gif {
+  position: absolute; width: 100px; bottom: 20px; right: 10px;
+  border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  animation: floatGif 3s ease-in-out infinite alternate;
+  z-index: 20;
 }
-.l1{ top: 180px; border-left-width: 120px; border-right-width: 120px; border-bottom-width: 130px; border-bottom-color: var(--green1); }
-.l2{ top: 112px; border-left-width: 100px; border-right-width: 100px; border-bottom-width: 118px; border-bottom-color: var(--green2); }
-.l3{ top:  48px; border-left-width:  78px; border-right-width:  78px; border-bottom-width: 105px; border-bottom-color: var(--green3); }
-.trunk{
-  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-  width: 26px; height: 36px; border-radius: 4px;
-  background: linear-gradient(90deg, #5a3418, #8a5a2b, #5a3418);
+@keyframes floatGif { from { transform: translateY(0) rotate(5deg); } to { transform: translateY(-20px) rotate(-5deg); } }
+
+.tree-container { position: relative; width: 260px; height: 320px; filter: drop-shadow(0 0 25px rgba(0, 255, 100, 0.3)); }
+.tree-layer { position: absolute; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: solid transparent; border-right: solid transparent; border-bottom-style: solid; }
+.tree-top { top: 80px; border-left-width: 70px; border-right-width: 70px; border-bottom-width: 90px; border-bottom-color: #0e5c2f; box-shadow: inset 0 -20px 30px rgba(0,255,100,0.4); }
+.tree-mid { top: 150px; border-left-width: 100px; border-right-width: 100px; border-bottom-width: 110px; border-bottom-color: #117a3f; box-shadow: inset 0 -20px 30px rgba(0,255,100,0.4); }
+.tree-bot { top: 230px; border-left-width: 130px; border-right-width: 130px; border-bottom-width: 120px; border-bottom-color: #149c50; box-shadow: inset 0 -20px 30px rgba(0,255,100,0.4); }
+.tree-trunk { position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 30px; height: 40px; background: linear-gradient(to right, #3e1f05, #7a4212, #3e1f05); border-radius: 5px; }
+.star { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); font-size: 40px; color: var(--gold); text-shadow: 0 0 15px var(--gold), 0 0 30px var(--gold-light); animation: pulseStar 1.5s infinite alternate; z-index: 5; }
+@keyframes pulseStar { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.2); filter: brightness(1.5); } }
+
+.ornament { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c), 0 0 20px var(--c); animation: blink 1.5s infinite alternate; animation-delay: var(--d); }
+@keyframes blink { from { opacity: 0.2; transform: scale(0.8); } to { opacity: 1; transform: scale(1.2); } }
+
+.glass-box {
+  background: var(--glass); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border); border-radius: 20px; padding: 25px;
+  width: 100%; max-width: 500px; box-shadow: 0 15px 35px rgba(0,0,0,0.5), inset 0 0 20px rgba(255,255,255,0.05);
+  margin-bottom: 20px; position: relative; overflow: hidden;
 }
-.star{
-  position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
-  font-size: 36px; line-height: 1; color: var(--gold);
-  text-shadow: 0 0 12px #ffd166, 0 0 30px #ffb703, 0 0 60px #ff9f1c;
-  animation: starPulse 2s ease-in-out infinite;
+#typed { font-size: 15px; line-height: 1.8; color: #e0e0e0; min-height: 80px; }
+#typed::after { content: '|'; color: var(--gold); animation: blinkCursor 1s step-end infinite; }
+#typed.done::after { content: ''; }
+@keyframes blinkCursor { 50% { opacity: 0; } }
+
+.countdown-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 25px; width: 100%; max-width: 500px; }
+.time-block { background: rgba(0,0,0,0.7); border: 1px solid rgba(255,215,0,0.3); border-radius: 12px; padding: 15px 5px; display: flex; flex-direction: column; align-items: center; box-shadow: 0 5px 15px rgba(0,0,0,0.6); position: relative; }
+.time-block::after { content: ':'; position: absolute; right: -10px; top: 50%; transform: translateY(-50%); font-size: 24px; color: var(--gold); font-weight: bold; opacity: 0.5; }
+.time-block:last-child::after { content: ''; }
+.time-num { font-family: 'Cinzel', serif; font-size: clamp(24px, 5vw, 32px); font-weight: 800; color: var(--gold); text-shadow: 0 0 10px rgba(255,215,0,0.6); line-height: 1; }
+.time-label { font-size: 11px; text-transform: uppercase; color: #889; margin-top: 5px; letter-spacing: 1px; }
+
+.btn {
+  padding: 16px 40px; border: none; border-radius: 50px;
+  font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 600; color: #1a0a00;
+  background: linear-gradient(45deg, #ffd700, #ffaa00, #ffd700); background-size: 200% 200%;
+  box-shadow: 0 10px 25px rgba(255,170,0,0.4), 0 0 20px rgba(255,215,0,0.5);
+  transition: all 0.3s ease; position: relative; overflow: hidden; animation: gradientMove 3s infinite;
 }
-@keyframes starPulse{
-  0%, 100%{ transform: translateX(-50%) scale(1);    opacity: .9; }
-  50%     { transform: translateX(-50%) scale(1.18); opacity: 1; }
+@keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.btn:hover:not(:disabled) { transform: translateY(-3px) scale(1.05); box-shadow: 0 15px 35px rgba(255,170,0,0.6), 0 0 50px rgba(255,215,0,0.8); }
+.btn:disabled { background: rgba(255,255,255,0.1); color: #777; box-shadow: none; cursor: not-allowed; border: 1px solid rgba(255,255,255,0.1); animation: none; }
+
+/* ================== TRÌNH PHÁT NHẠC ================== */
+.music-player {
+  position: fixed; bottom: 20px; left: 20px; z-index: 100;
+  background: var(--glass); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border); border-radius: 50px;
+  padding: 10px 20px; display: none; align-items: center; gap: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5); transition: 0.3s;
 }
-.ornament{
-  position: absolute; width: 12px; height: 12px; border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle at 30% 30%, #fff, var(--c) 65%);
-  box-shadow: 0 0 10px var(--c), 0 0 22px var(--c);
-  animation: twinkle 2.4s ease-in-out infinite; animation-delay: var(--d, 0s);
-}
-@keyframes twinkle{
-  0%, 100%{ opacity: .4; filter: brightness(.8); }
-  50%     { opacity: 1;  filter: brightness(1.5); }
+.music-player.show { display: flex; animation: slideUp 0.5s ease-out; }
+@keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.song-info { display: flex; flex-direction: column; width: 140px; overflow: hidden; white-space: nowrap; }
+.song-title { font-size: 13px; font-weight: 600; color: var(--gold); }
+.song-artist { font-size: 11px; color: #889; }
+
+.player-controls { display: flex; gap: 10px; align-items: center; }
+.ctrl-btn { background: none; border: none; color: #fff; font-size: 18px; cursor: pointer; transition: 0.2s; }
+.ctrl-btn:hover { color: var(--gold); transform: scale(1.1); }
+.ctrl-btn.play-pause { font-size: 24px; color: var(--gold); }
+
+/* ================== LÁ THƯ POPUP ================== */
+.letter-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 1000; justify-content: center; align-items: center; padding: 20px; opacity: 0; transition: opacity 0.4s ease; }
+.letter-modal.show { display: flex; opacity: 1; }
+.letter-content {
+  background: linear-gradient(135deg, #fff8ec, #fce4c3); color: #3e2723;
+  width: 100%; max-width: 480px; padding: 40px 30px; border-radius: 20px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.6), inset 0 0 0 2px rgba(255,215,0,0.6);
+  position: relative; transform: scale(0.8) translateY(50px); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-align: left;
+  
+  /* CẬP NHẬT: Thêm tính năng cuộn cho lá thư */
+  max-height: 85vh; /* Chiều cao tối đa bằng 85% màn hình */
+  overflow-y: auto; /* Cho phép cuộn dọc */
+  overflow-x: hidden; /* Ẩn cuộn ngang */
+  scroll-behavior: smooth;
 }
 
-/* ================== HỘP LỜI NHẮN ================== */
-.message-box{
-  max-width: 540px; margin: 30px auto 0; padding: 20px 24px;
-  text-align: left; line-height: 1.75; font-size: 15.5px;
-  border-radius: 16px; background: rgba(255,255,255,.05);
-  border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(8px);
-  min-height: 96px;
+/* Thanh cuộn cho lá thư (Dành cho Chrome/Safari/Edge) */
+.letter-content::-webkit-scrollbar {
+  width: 8px;
 }
-#typed::after{
-  content: '|'; margin-left: 2px; color: var(--gold);
-  animation: blink 1s steps(1) infinite;
+.letter-content::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.05);
+  border-radius: 10px;
+  margin: 15px 0;
 }
-#typed.done::after{ content: ''; }
-@keyframes blink{ 50%{ opacity: 0; } }
-
-/* ================== ĐỒNG HỒ ĐẾM NGƯỢC ================== */
-.countdown-box{
-  margin: 26px auto 0; max-width: 480px;
-  padding: 18px 20px 20px;
-  border-radius: 18px;
-  background: rgba(255,255,255,.05);
-  border: 1px solid rgba(255,209,102,.3);
-  backdrop-filter: blur(8px);
-  box-shadow: inset 0 0 40px rgba(255,209,102,.05);
+.letter-content::-webkit-scrollbar-thumb {
+  background: rgba(183, 28, 28, 0.6);
+  border-radius: 10px;
 }
-.countdown-label{
-  margin: 0 0 12px;
-  font-size: 13px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #b9c6e0;
-}
-.countdown-grid{
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-.cd-item{
-  display: flex; flex-direction: column; align-items: center;
-  padding: 10px 4px;
-  border-radius: 12px;
-  background: rgba(0,0,0,.28);
-  border: 1px solid rgba(255,255,255,.08);
-}
-.cd-num{
-  font-size: clamp(20px, 6vw, 30px);
-  font-weight: 700;
-  color: var(--gold);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.1;
-  text-shadow: 0 0 14px rgba(255,209,102,.45);
-}
-.cd-unit{
-  margin-top: 2px;
-  font-size: 11px;
-  letter-spacing: .8px;
-  color: #8fa0c2;
-  text-transform: uppercase;
+.letter-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(183, 28, 28, 1);
 }
 
-/* ================== NÚT QUÀ ================== */
-.btn{
-  margin-top: 26px; padding: 14px 32px;
-  border: none; border-radius: 999px;
-  font-family: inherit; font-size: 16px; font-weight: 700;
-  color: #4a0d12; cursor: pointer;
-  background: linear-gradient(135deg, #ffd166, #ff9f1c 55%, #ff6b6b);
-  box-shadow: 0 10px 26px rgba(255,107,107,.35);
-  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
-  animation: btnGlow 2.6s ease-in-out infinite;
-}
-.btn:hover:not(:disabled){ transform: translateY(-3px) scale(1.04); box-shadow: 0 16px 34px rgba(255,159,28,.5); }
-.btn:active:not(:disabled){ transform: translateY(0) scale(.97); }
-@keyframes btnGlow{
-  0%, 100%{ box-shadow: 0 10px 26px rgba(255,107,107,.30); }
-  50%     { box-shadow: 0 10px 34px rgba(255,209,102,.65); }
-}
+.letter-modal.show .letter-content { transform: scale(1) translateY(0); }
+.letter-gif { width: 100%; max-height: 140px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; border: 2px solid #b71c1c; }
+.wax-seal { position: absolute; top: -25px; right: 30px; width: 60px; height: 60px; background: radial-gradient(circle, #c62828, #8e0000); border-radius: 50%; box-shadow: 0 5px 15px rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; color: #ffcdd2; font-size: 24px; transform: rotate(15deg); z-index: 10; }
+.letter-content h3 { font-family: 'Dancing Script', cursive; font-size: 36px; color: #b71c1c; margin-bottom: 15px; text-align: center; }
+.letter-content p { font-size: 15px; line-height: 1.8; margin-bottom: 15px; font-weight: 500; }
+.letter-content .sign { font-family: 'Dancing Script', cursive; font-size: 26px; text-align: right; color: #b71c1c; margin-top: 15px; }
+.close-btn { position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.1); border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: bold; color: #3e2723; transition: 0.3s; z-index: 10; }
+.close-btn:hover { background: rgba(0,0,0,0.2); transform: rotate(90deg); }
 
-/* Trạng thái bị khoá */
-.btn:disabled{
-  cursor: not-allowed;
-  color: #c9d2e6;
-  background: rgba(255,255,255,.08);
-  border: 1px solid rgba(255,255,255,.18);
-  box-shadow: none;
-  animation: none;
-  filter: grayscale(.3);
-}
-.btn:disabled:hover{ transform: none; }
+.heart-burst { position: fixed; pointer-events: none; font-size: 24px; z-index: 2000; animation: burst 1.5s ease-out forwards; }
+@keyframes burst { 0% { opacity: 1; transform: translate(0, 0) scale(0.5); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.5) rotate(45deg); } }
 
-/* ================== LÁ THƯ ================== */
-.letter{
-  display: none; max-width: 480px; margin: 26px auto 0;
-  padding: 26px 28px; text-align: left; line-height: 1.85; font-size: 15.5px;
-  border-radius: 20px;
-  background: linear-gradient(160deg, rgba(255,248,236,.13), rgba(255,248,236,.04));
-  border: 1px solid rgba(255,209,102,.38);
-  box-shadow: 0 20px 50px rgba(0,0,0,.5), inset 0 0 40px rgba(255,209,102,.07);
-  backdrop-filter: blur(8px);
-}
-.letter.show{ display: block; animation: letterIn .65s cubic-bezier(.22,1,.36,1) both; }
-@keyframes letterIn{
-  from{ opacity: 0; transform: translateY(26px) scale(.94); }
-  to  { opacity: 1; transform: none; }
-}
-.letter h3{
-  margin: 0 0 12px; font-family: 'Dancing Script', cursive;
-  font-size: 28px; color: var(--gold); text-align: center;
-}
-.letter p{ margin: 0 0 12px; }
-.letter .sign{
-  text-align: right; font-family: 'Dancing Script', cursive;
-  font-size: 22px; color: #ffb3c1; margin-top: 18px;
-}
-
-.footer{ margin-top: 40px; font-size: 13px; color: #7f8db0; letter-spacing: .5px; }
-
-@media (prefers-reduced-motion: reduce){
-  *{ animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+@media (max-width: 480px) {
+  .fun-gif { width: 80px; right: -5px; }
+  .time-block::after { right: -7px; font-size: 18px; }
+  .letter-content { padding: 30px 20px; max-height: 80vh; }
+  .music-player { bottom: 10px; left: 10px; width: calc(100% - 20px); justify-content: space-between; }
+  .song-info { width: 100px; }
 }
 </style>
 </head>
 
 <body>
 
+<!-- Âm thanh -->
+<audio id="bgMusic" preload="auto"></audio>
+
+<!-- Background -->
+<div class="aurora"></div>
 <canvas id="snow"></canvas>
 
-<main class="scene">
+<!-- Trình phát nhạc -->
+<div class="music-player" id="musicPlayer">
+  <div class="song-info">
+    <span class="song-title" id="songTitle">Đang tải...</span>
+    <span class="song-artist">Giáng Sinh Tuyệt Vời</span>
+  </div>
+  <div class="player-controls">
+    <button class="ctrl-btn" id="prevBtn">⏮</button>
+    <button class="ctrl-btn play-pause" id="playPauseBtn">⏸</button>
+    <button class="ctrl-btn" id="nextBtn">⏭</button>
+  </div>
+</div>
 
+<!-- GIF TÌNH YÊU BAY LƠ LỬNG -->
+<img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" class="floating-gif gif-1" alt="Love Heart">
+<img src="https://media.giphy.com/media/3o7aCSPqXE5C6T8tBC/giphy.gif" class="floating-gif gif-2" alt="Cute Love">
+<img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" class="floating-gif gif-3" alt="Kiss Love">
+<img src="https://media.giphy.com/media/xT0xeuOy2Fcl9vDGiA/giphy.gif" class="floating-gif gif-4" alt="Love Peach">
+
+<!-- MÀN HÌNH INTRO HỘP QUÀ -->
+<div id="intro-screen">
+  <div class="intro-text">Chạm để mở món quà...</div>
+  <div class="gift-box-wrapper" id="giftBox">
+    <div class="gift-bow"></div>
+    <div class="gift-lid"></div>
+    <div class="gift-box"></div>
+  </div>
+</div>
+
+<!-- TRANG CHÍNH -->
+<main class="scene" id="mainScene">
   <h1 class="title">Merry Christmas</h1>
-  <p class="subtitle">Gửi Boyy đẹp cấy ❤️</p>
+  <p class="subtitle">Gửi em — Người anh thương nhất ❤️</p>
 
-  <!-- CÂY THÔNG -->
-  <div class="tree" aria-hidden="true">
-    <div class="star">★</div>
-    <div class="layer l1"></div>
-    <div class="layer l2"></div>
-    <div class="layer l3"></div>
-    <div class="trunk"></div>
-
-    <span class="ornament" style="--c:#ff4d4d; --d:0s;    left:calc(50% - 80px); top:290px;"></span>
-    <span class="ornament" style="--c:#ffd166; --d:.3s;   left:calc(50% + 65px); top:295px;"></span>
-    <span class="ornament" style="--c:#4dabff; --d:.6s;   left:calc(50% - 15px); top:268px;"></span>
-    <span class="ornament" style="--c:#ff8fab; --d:.9s;   left:calc(50% + 50px); top:255px;"></span>
-    <span class="ornament" style="--c:#ffd166; --d:1.2s;  left:calc(50% - 60px); top:225px;"></span>
-    <span class="ornament" style="--c:#7bffb0; --d:.45s;  left:calc(50% + 25px); top:210px;"></span>
-    <span class="ornament" style="--c:#ff4d4d; --d:.75s;  left:calc(50% - 45px); top:185px;"></span>
-    <span class="ornament" style="--c:#ffd166; --d:1.05s; left:calc(50% + 35px); top:165px;"></span>
-    <span class="ornament" style="--c:#4dabff; --d:1.35s; left:calc(50% - 20px); top:145px;"></span>
-    <span class="ornament" style="--c:#ff8fab; --d:.15s;  left:calc(50% + 30px); top:125px;"></span>
-    <span class="ornament" style="--c:#ffd166; --d:.55s;  left:calc(50% - 12px); top:100px;"></span>
-    <span class="ornament" style="--c:#7bffb0; --d:.95s;  left:calc(50% + 15px); top:75px;"></span>
+  <div class="tree-and-gif">
+    <div class="tree-container" aria-hidden="true">
+      <div class="star">★</div>
+      <div class="tree-layer tree-top"></div>
+      <div class="tree-layer tree-mid"></div>
+      <div class="tree-layer tree-bot"></div>
+      <div class="tree-trunk"></div>
+      <span class="ornament" style="--c:#ff4d6d; --d:0s; left:calc(50% - 70px); top:250px;"></span>
+      <span class="ornament" style="--c:#ffd700; --d:.2s; left:calc(50% + 60px); top:260px;"></span>
+      <span class="ornament" style="--c:#00e5ff; --d:.5s; left:calc(50% - 20px); top:220px;"></span>
+      <span class="ornament" style="--c:#ffd700; --d:.8s; left:calc(50% + 40px); top:200px;"></span>
+      <span class="ornament" style="--c:#ff4d6d; --d:.3s; left:calc(50% - 50px); top:180px;"></span>
+      <span class="ornament" style="--c:#00e5ff; --d:.7s; left:calc(50% + 20px); top:150px;"></span>
+    </div>
+    <img src="https://media.giphy.com/media/3o7aCSPqXE5C6T8tBC/giphy.gif" alt="Love" class="fun-gif">
   </div>
 
-  <!-- LỜI NHẮN GÕ CHỮ -->
-  <div class="message-box">
+  <div class="glass-box">
     <p id="typed"></p>
   </div>
 
-  <!-- ĐỒNG HỒ ĐẾM NGƯỢC -->
-  <div class="countdown-box" id="countdownBox">
-    <p class="countdown-label">Món quà sẽ mở vào 00:00 ngày 25/12/2026</p>
-    <div class="countdown-grid">
-      <div class="cd-item"><span class="cd-num" id="cdDays">00</span><span class="cd-unit">Ngày</span></div>
-      <div class="cd-item"><span class="cd-num" id="cdHours">00</span><span class="cd-unit">Giờ</span></div>
-      <div class="cd-item"><span class="cd-num" id="cdMins">00</span><span class="cd-unit">Phút</span></div>
-      <div class="cd-item"><span class="cd-num" id="cdSecs">00</span><span class="cd-unit">Giây</span></div>
-    </div>
+  <div class="countdown-container" id="countdownBox">
+    <div class="time-block"><span class="time-num" id="cdDays">00</span><span class="time-label">Ngày</span></div>
+    <div class="time-block"><span class="time-num" id="cdHours">00</span><span class="time-label">Giờ</span></div>
+    <div class="time-block"><span class="time-num" id="cdMins">00</span><span class="time-label">Phút</span></div>
+    <div class="time-block"><span class="time-num" id="cdSecs">00</span><span class="time-label">Giây</span></div>
   </div>
 
-  <!-- NÚT MỞ QUÀ -->
   <button class="btn" id="giftBtn" disabled>🔒 Chưa đến giờ mở quà</button>
-
-  <!-- LÁ THƯ -->
-  <section class="letter" id="letter">
-    <h3>Gửi Phươngg siuu siuu cuteee của tuiii. Là tuii Minhh nèe 💝</h3>
-    <p>Giáng sinh lại đến rồi! Tui cứ nghĩ nămm nay mình lại phải đón giáng sinh một mình, cứ nghĩ năm nay lại lủi thủi, lại cô đơn.</p>
-    <p>Nhưng mà không, sự xuất hiện của Phươngg đã đập tan đi sự tẻ nhạt u buồn của mọi năm thay vào đó là sự ấm áp cũng như cảm giác được yêu thương, được hiểu mà Phươngg mang lại cho tui.</p>
-    <p>Cảm ơn Phươngg vì đã xuất hiện trong cuộc sống của Minhh, vì những khoảnh khắc vui vẻ, những lời hỏi han và cả những điều nhỏ bé nhưng khiến mỗi ngày trở nên ý nghĩa hơn.</p>
-    <p>Minhh không mong điều gì quá lớn lao trong mùa Giáng sinh này, chỉ mong Phươngg luôn mạnh khỏe, vui vẻ, bình an và gặp thật nhiều điều tốt đẹp. Mong rằng dù cuộc sống có bận rộn hay đôi lúc chúng ta có những giận hờn, cả hai vẫn luôn biết quan tâm, lắng nghe, thấu hiểu và cùng nhau cố gắng.🎄</p>
-    <p>Món quà Giáng sinh mà tuii mong muốn nhất chính là được tiếp tục đồng hành cùng Phươngg, cùng tạo nên thật nhiều kỷ niệm đáng nhớ và tiếp tục cùng nhau bước trên chặn đường sắp tới.</p>
-    <h3>Merry Christmas, my love! 🎄❤️</h3>
-    <p>Chúc người Minhh thương có một mùa Giáng sinh thật ấm áp và hạnh phúc. Thương tuii thật nhiều! ❤️</p>
-    <p class="sign">Tuii yêu Phươngg nhìuu lắmm ❤️</p>
-  </section>
-
-  <p class="footer">Made with ❤️ for you</p>
 </main>
+
+<!-- LÁ THƯ -->
+<div class="letter-modal" id="letterModal">
+  <div class="letter-content">
+    <button class="close-btn" id="closeBtn">✕</button>
+    <div class="wax-seal">❤</div>
+    <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" alt="Love" class="letter-gif">
+<h3>Gửi Phươngg siuu siuu cuteee của tuiii. Là tuii Minhh nèe 💝</h3>
+    <p>Giáng sinh lại đến rồi! Tui cứ nghĩ nămm nay mình lại phải đón giáng sinh một mình, cứ nghĩ năm nay lại lủi thủi, lại cô đơn.</p>
+    <p>Nhưng mà không sự xuất hiện của Phươngg đã đập tan đi sự tẻ nhạt u buồn của mọi năm thay vào đó là sự ấm áp cũng như cảm giác được yêu thương, được hiểu mà Phươngg mang lại cho tui.</p>
+    <p>Có lẽ Minhh không phải là người quá giỏi trong việc thể hiện tình cảm bằng lời nói, cũng chẳng biết phải viết những câu từ thật hoa mỹ để diễn tả hết những gì Minhh cảm nhận. Nhưng Minhh vẫn muốn viết bức thư này, bởi Minhh muốn Phươngg biết rằng sự xuất hiện của Phươngg đã mang đến cho cuộc sống của tuii nhiều điều ý nghĩa đến nhường nào.</p>
+    <p>Cảm ơn Phươngg vì đã đến bên Minhh, vì đã cùng mình trải qua những ngày vui vẻ, những khoảnh khắc bình thường nhưng đáng nhớ. Cảm ơn những lời hỏi han, những lần quan tâm, những câu chuyện tưởng chừng chẳng có gì đặc biệt nhưng lại khiến mình cảm thấy vui vẻ mỗi khi nhớ lại. Đôi khi, hạnh phúc chẳng cần phải là điều gì quá lớn lao, chỉ đơn giản là sau một ngày dài mệt mỏi, vẫn có một người để Minhh nhớ đến, để kể nghe những chuyện vui buồn và để cảm nhận rằng mình không đơn độc.</p>
+    <p>Minhh biết rằng ở đôi taa, không phải lúc nào mọi thứ cũng đều hoàn hảo. Sẽ có những lúc chúng ta không hiểu được suy nghĩ của nhau, có những lần giận hờn, những lúc vô tình nói ra những lời khiến đối phương buồn. Nhưng Minhh mong rằng, dù có chuyện gì xảy ra, chúng ta cũng đừng dễ dàng buông tay chỉ vì những điều chưa được giải quyết. Thay vì im lặng hay để khoảng cách ngày một lớn hơn, Minhh mong cả hai sẽ học cách lắng nghe, chia sẻ và bao dung cho nhau nhiều hơn. Bởi Minhh tin rằng một tình yêu đẹp không phải là tình yêu không có những lần khó khăn, mà là khi cả hai vẫn muốn cùng nhau cố gắng sau những lần chưa hoàn hảo.</p>
+    <p>Giáng sinh năm nay, Minhh không mong cầu những món quà đắt tiền hay những điều quá xa xỉ. Điều Minhh mong nhất là Phươngg luôn khỏe mạnh, bình an, có thật nhiều niềm vui và đủ mạnh mẽ để vượt qua những áp lực trong cuộc sống. Mong rằng những điều tốt đẹp sẽ luôn tìm đến với Phươngg, những muộn phiền sẽ dần được xoa dịu và mỗi ngày thức dậy, Phươngg đều có một lý do để mỉm cười.</p>
+    <p>Minhh cũng mong rằng bản thân có thể trở thành một người khiến Phươngg cảm thấy an tâm khi ở bên, một người mà Phươngg có thể thoải mái chia sẻ mọi điều mà không cần phải che giấu cảm xúc. Minhh không dám hứa rằng sẽ luôn làm mọi thứ thật tốt, cũng không thể chắc chắn rằng chúng ta sẽ chẳng bao giờ gặp những ngày không vui. Nhưng Minhh sẽ cố gắng học cách yêu thương Phươngg đúng cách hơn, quan tâm Phươngg nhiều hơn và trân trọng những điều nhỏ bé mà chúng ta đang có.</p>
+    <p>Nếu được ước một điều trong đêm Giáng sinh, tuii sẽ ước rằng chúng ta có thể cùng nhau đi qua thật nhiều mùa Noel nữa. Từ mùa đông năm nay đến những mùa đông sau này, vẫn có thể cùng nhau đón Giáng sinh, kể cho nhau nghe những câu chuyện trong cuộc sống, cùng cười vì những điều ngốc nghếch và lưu giữ thêm thật nhiều kỷ niệm đẹp. Minhh hy vọng rằng khi nhìn lại chặng đường đã qua, cả hai đều có thể mỉm cười vì đã chọn ở lại, đã chọn thấu hiểu và đã không ngừng cố gắng vì nhau.</p>
+    <p>Giữa rất nhiều người ngoài kia, chúng ta đã gặp được nhau, quen biết nhau và dành cho nhau những tình cảm đặc biệt. Đối với Minhh, đó đã là một điều vô cùng đáng quý.</p>
+    <p>Chúc Phươngg một mùa Giáng sinh thật an lành, ấm áp và ngập tràn hạnh phúc. Mong rằng nụ cười sẽ luôn ở trên môi Phươngg, sự bình yên sẽ luôn ở trong tim Phươngg và tình yêu của chúng ta sẽ ngày càng trưởng thành, bền chặt hơn theo thời gian.</p>
+    <h3>Merry Christmas, my love! 🎄❤️</h3>
+    <p>Mong rằng món quà đẹp nhất của mùa Giáng sinh không chỉ là những món quà được trao đi, mà còn là việc chúng ta vẫn có nhau, vẫn dành cho nhau sự quan tâm và vẫn muốn cùng nhau viết tiếp câu chuyện tình yêu này.</p>
+    <p class="sign">Thương Phươngg, hôm nay, ngày mai và cả những ngày bình thường sau đó. ❤️</p>
+  </div>
+</div>
 
 <script>
 /* =========================================================
-   1) TUYẾT RƠI
+   1) BACKGROUND: TUYẾT RƠI & HẠT SÁNG
    ========================================================= */
-(function snowEffect(){
-  const canvas = document.getElementById('snow');
-  const ctx = canvas.getContext('2d');
-  let W = 0, H = 0, flakes = [];
+const canvas = document.getElementById('snow');
+const ctx = canvas.getContext('2d');
+let W, H, flakes = [];
 
-  function resize(){
-    W = canvas.width  = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-    createFlakes();
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+  createFlakes();
+}
+
+function createFlakes() {
+  flakes = [];
+  const count = Math.min(200, Math.floor((W * H) / 10000));
+  for (let i = 0; i < count; i++) {
+    flakes.push({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 2.5 + 0.5, vy: Math.random() * 1 + 0.5,
+      vx: Math.random() * 0.8 - 0.4, a: Math.random() * 0.6 + 0.2,
+      phase: Math.random() * Math.PI * 2,
+      color: Math.random() > 0.8 ? '255, 215, 0' : '255, 255, 255'
+    });
   }
+}
 
-  function createFlakes(){
-    const count = Math.min(180, Math.floor((W * H) / 12000));
-    flakes = Array.from({ length: count }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 2.2 + 0.6,
-      vy: Math.random() * 0.8 + 0.35,
-      vx: Math.random() * 0.4 - 0.2,
-      a: Math.random() * 0.55 + 0.25,
-      phase: Math.random() * Math.PI * 2
-    }));
+let t = 0;
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  t += 0.01;
+  for (let f of flakes) {
+    f.y += f.vy; f.x += f.vx + Math.sin(t + f.phase) * 0.5;
+    if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+    if (f.x > W + 5) f.x = -5;
+    if (f.x < -5) f.x = W + 5;
+    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${f.color}, ${f.a})`;
+    ctx.shadowBlur = f.color === '255, 215, 0' ? 10 : 0;
+    ctx.shadowColor = `rgba(${f.color}, 1)`;
+    ctx.fill(); ctx.shadowBlur = 0;
   }
+  requestAnimationFrame(draw);
+}
 
-  let t = 0;
-  function draw(){
-    ctx.clearRect(0, 0, W, H);
-    t += 0.012;
-    for (const f of flakes){
-      f.y += f.vy;
-      f.x += f.vx + Math.sin(t + f.phase) * 0.35;
-      if (f.y > H + 5){ f.y = -5; f.x = Math.random() * W; }
-      if (f.x > W + 5) f.x = -5;
-      if (f.x < -5)    f.x = W + 5;
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255,255,255,${f.a})`;
-      ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  }
+window.addEventListener('resize', resize);
+resize();
+draw();
 
-  window.addEventListener('resize', resize);
-  resize();
-  draw();
-})();
+document.addEventListener('mousemove', (e) => {
+  if (Math.random() > 0.3) return;
+  const particle = document.createElement('div');
+  particle.className = 'cursor-particle';
+  particle.style.left = e.clientX + 'px'; particle.style.top = e.clientY + 'px';
+  document.body.appendChild(particle);
+  setTimeout(() => particle.remove(), 1000);
+});
 
 /* =========================================================
-   2) HIỆU ỨNG GÕ CHỮ
+   2) TRÌNH PHÁT NHẠC (BẠN ĐIỀN NHẠC VÀO ĐÂY)
    ========================================================= */
-(function typeWriter(){
-  const el  = document.getElementById('typed');
+const audio = document.getElementById('bgMusic');
+const playPauseBtn = document.getElementById('playPauseBtn');
+const nextBtn = document.getElementById('nextBtn');
+const prevBtn = document.getElementById('prevBtn');
+const songTitle = document.getElementById('songTitle');
+const musicPlayer = document.getElementById('musicPlayer');
+
+
+const playlist = [
+  { title: "Chẳng giống giáng sinh", src: "b1.mp3" },
+  { title: "Sài gòn đâu có lạnh", src: "b2.mp3" },
+  { title: "Sắp vào đông", src: "b3.mp3" },
+  { title: "Dáng xinh", src: "b4.mp3" },
+  { title: "Chỉ cần có em", src: "b5.mp3" },
+  { title: "Tiny Love", src: "b6.mp3" },
+  { title: "Là Anh", src: "b7.mp3" },
+  { title: "Cả thế giới như muốn ta yêu nhau", src: "b8.mp3" },
+  { title: "Mê cung tình yêu", src: "b9.mp3" },
+  { title: "Như viên đường", src: "b10.mp3" }
+];
+
+let currentSongIndex = 0;
+
+function loadAndPlay(index) {
+  currentSongIndex = index;
+  audio.src = playlist[index].src;
+  songTitle.textContent = playlist[index].title;
+  
+  audio.play().then(() => {
+    playPauseBtn.textContent = '⏸';
+  }).catch(err => {
+    console.log("Lỗi phát nhạc:", err);
+    playPauseBtn.textContent = '▶';
+  });
+}
+
+playPauseBtn.addEventListener('click', () => {
+  if (!audio.src) {
+    loadAndPlay(currentSongIndex);
+  } else if (audio.paused) {
+    audio.play().then(() => {
+      playPauseBtn.textContent = '⏸';
+    }).catch(e => console.log(e));
+  } else {
+    audio.pause();
+    playPauseBtn.textContent = '▶';
+  }
+});
+
+nextBtn.addEventListener('click', () => {
+  let nextIdx = (currentSongIndex + 1) % playlist.length;
+  loadAndPlay(nextIdx);
+});
+
+prevBtn.addEventListener('click', () => {
+  let prevIdx = (currentSongIndex - 1 + playlist.length) % playlist.length;
+  loadAndPlay(prevIdx);
+});
+
+audio.addEventListener('ended', () => {
+  let nextIdx = (currentSongIndex + 1) % playlist.length;
+  loadAndPlay(nextIdx);
+});
+
+audio.addEventListener('error', () => {
+  songTitle.textContent = "Lỗi: Sai tên file!";
+  playPauseBtn.textContent = '▶';
+});
+
+/* =========================================================
+   3) LOGIC MỞ HỘP QUÀ & PHÁO GIẤY
+   ========================================================= */
+const introScreen = document.getElementById('intro-screen');
+const mainScene = document.getElementById('mainScene');
+const giftBox = document.getElementById('giftBox');
+
+function fireConfetti() {
+  for (let i = 0; i < 60; i++) {
+    const confetti = document.createElement('div');
+    confetti.style.position = 'fixed';
+    confetti.style.width = Math.random() * 10 + 5 + 'px';
+    confetti.style.height = Math.random() * 10 + 5 + 'px';
+    confetti.style.backgroundColor = ['#ffd700', '#ff4d6d', '#00e5ff', '#fff'][Math.floor(Math.random() * 4)];
+    confetti.style.left = '50%'; confetti.style.top = '50%';
+    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+    confetti.style.zIndex = '9999'; confetti.style.pointerEvents = 'none';
+    document.body.appendChild(confetti);
+
+    const angle = Math.random() * Math.PI * 2;
+    const velocity = Math.random() * 15 + 5;
+    const tx = Math.cos(angle) * velocity * 20;
+    const ty = Math.sin(angle) * velocity * 20 - 100;
+
+    confetti.animate([
+      { transform: `translate(0, 0) rotate(0deg)`, opacity: 1 },
+      { transform: `translate(${tx}px, ${ty}px) rotate(${Math.random()*720}deg)`, opacity: 0 }
+    ], {
+      duration: Math.random() * 1500 + 1000,
+      easing: 'cubic-bezier(0.25, 1, 0.5, 1)',
+      fill: 'forwards'
+    });
+    setTimeout(() => confetti.remove(), 2500);
+  }
+}
+
+giftBox.addEventListener('click', () => {
+  fireConfetti();
+  
+  musicPlayer.classList.add('show');
+  audio.volume = 0.8;
+  
+  loadAndPlay(0); 
+
+  setTimeout(() => {
+    introScreen.classList.add('hidden');
+    mainScene.classList.add('show');
+    startTypewriter();
+  }, 600);
+});
+
+/* =========================================================
+   4) TYPEWRITER EFFECT & COUNTDOWN
+   ========================================================= */
+function startTypewriter() {
+  const el = document.getElementById('typed');
   const msg = 'Giáng sinh này, Minhh chỉ ước một điều… là được nắm tay Phươngg thật chặt, '
             + 'cùng Phươngg đi qua thời tiết giá lạnh, và ở bên Phươngg. ❤️';
   let i = 0;
-
-  function type(){
-    if (i > msg.length){ el.classList.add('done'); return; }
+  function type() {
+    if (i > msg.length) { el.classList.add('done'); return; }
     el.textContent = msg.slice(0, i);
     const ch = msg[i - 1];
-    let delay = 42 + Math.random() * 45;
-    if (ch === ',' || ch === '…') delay += 220;
-    if (ch === '.' || ch === '!' || ch === '?') delay += 380;
+    let delay = 50 + Math.random() * 50;
+    if (ch === ',' || ch === '…') delay += 250;
+    if (ch === '.' || ch === '!' || ch === '?') delay += 400;
     i++;
     setTimeout(type, delay);
   }
-  setTimeout(type, 800);
-})();
-
-/* =========================================================
-   3) TIM BAY
-   ========================================================= */
-const HEARTS = ['❤️', '💖', '💕', '💘', '💗', '🤍'];
-
-function spawnHeart(x, y){
-  const h = document.createElement('div');
-  h.className = 'heart';
-  h.textContent = HEARTS[Math.floor(Math.random() * HEARTS.length)];
-
-  const startX = (x === undefined) ? Math.random() * window.innerWidth : x;
-  const startY = (y === undefined) ? window.innerHeight + 30 : y;
-
-  h.style.left = startX + 'px';
-  h.style.top  = startY + 'px';
-  h.style.fontSize = (14 + Math.random() * 16) + 'px';
-  h.style.setProperty('--drift', (Math.random() * 120 - 60) + 'px');
-
-  const dur = 4 + Math.random() * 3;
-  h.style.animationDuration = dur + 's';
-
-  document.body.appendChild(h);
-  setTimeout(() => h.remove(), dur * 1000 + 300);
+  setTimeout(type, 500);
 }
 
-setInterval(() => spawnHeart(), 1100);
+const UNLOCK_TIME = new Date(2026, 11, 25, 0, 0, 0).getTime(); 
+const cdBox = document.getElementById('countdownBox');
+const btn = document.getElementById('giftBtn');
+const elDays = document.getElementById('cdDays');
+const elHours = document.getElementById('cdHours');
+const elMins = document.getElementById('cdMins');
+const elSecs = document.getElementById('cdSecs');
 
-function burstHearts(n){
-  for (let k = 0; k < n; k++){
-    setTimeout(() => {
-      spawnHeart(
-        window.innerWidth / 2 + (Math.random() * 260 - 130),
-        window.innerHeight - 60 - Math.random() * 80
-      );
-    }, k * 70);
+let unlocked = false;
+let timerId = null;
+function pad(n) { return String(n).padStart(2, '0'); }
+
+function tick() {
+  const diff = UNLOCK_TIME - Date.now();
+  if (diff <= 0) {
+    if (!unlocked) {
+      unlocked = true;
+      cdBox.style.display = 'none';
+      btn.disabled = false;
+      btn.innerHTML = '🎁 Mở món quà của em';
+      clearInterval(timerId);
+    }
+    return;
+  }
+  const totalSec = Math.floor(diff / 1000);
+  elDays.textContent = pad(Math.floor(totalSec / 86400));
+  elHours.textContent = pad(Math.floor((totalSec % 86400) / 3600));
+  elMins.textContent = pad(Math.floor((totalSec % 3600) / 60));
+  elSecs.textContent = pad(totalSec % 60);
+}
+
+tick();
+timerId = setInterval(tick, 1000);
+
+/* =========================================================
+   5) MỞ THƯ & BÙNG NỔ TIM
+   ========================================================= */
+const letterModal = document.getElementById('letterModal');
+const closeBtn = document.getElementById('closeBtn');
+
+function createHeartBurst(x, y) {
+  const emojis = ['❤️', '💖', '💝', '✨', '💕', '🎄'];
+  for (let i = 0; i < 40; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart-burst';
+    heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    heart.style.left = x + 'px'; heart.style.top = y + 'px';
+    const angle = Math.random() * Math.PI * 2;
+    const distance = Math.random() * 250 + 50;
+    heart.style.setProperty('--x', Math.cos(angle) * distance + 'px');
+    heart.style.setProperty('--y', Math.sin(angle) * distance + 'px');
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1500);
   }
 }
 
-/* =========================================================
-   4) KHOÁ THEO THỜI GIAN + MỞ THƯ
-   ========================================================= */
-(function giftLogic(){
-  const btn       = document.getElementById('giftBtn');
-  const letter    = document.getElementById('letter');
-  const cdBox     = document.getElementById('countdownBox');
-  const cdDays    = document.getElementById('cdDays');
-  const cdHours   = document.getElementById('cdHours');
-  const cdMins    = document.getElementById('cdMins');
-  const cdSecs    = document.getElementById('cdSecs');
+btn.addEventListener('click', (e) => {
+  if (Date.now() < UNLOCK_TIME) return;
+  createHeartBurst(e.clientX, e.clientY);
+  letterModal.classList.add('show');
+});
 
-  // ⏰ Thời điểm mở khoá: 00:00 ngày 25/12/2026 (giờ máy người xem)
-  // Lưu ý: tháng trong JS bắt đầu từ 0 → 11 = tháng 12
-  const UNLOCK_TIME = new Date(2026, 11, 25, 0, 0, 0).getTime();
-
-  let opened   = false;
-  let unlocked = false;
-  let timerId  = null;
-
-  function pad(n){ return String(n).padStart(2, '0'); }
-
-  function tick(){
-    const diff = UNLOCK_TIME - Date.now();
-
-    // Đã đến giờ → mở khoá
-    if (diff <= 0){
-      if (!unlocked){
-        unlocked = true;
-        cdBox.style.display = 'none';
-        btn.disabled = false;
-        btn.textContent = '🎁 Mở món quà của em';
-        btn.style.animation = ''; // bật lại hiệu ứng phát sáng
-        clearInterval(timerId);
-      }
-      return;
-    }
-
-    // Còn thời gian → cập nhật đồng hồ đếm ngược
-    const totalSec = Math.floor(diff / 1000);
-    const days  = Math.floor(totalSec / 86400);
-    const hours = Math.floor((totalSec % 86400) / 3600);
-    const mins  = Math.floor((totalSec % 3600) / 60);
-    const secs  = totalSec % 60;
-
-    cdDays.textContent  = pad(days);
-    cdHours.textContent = pad(hours);
-    cdMins.textContent  = pad(mins);
-    cdSecs.textContent  = pad(secs);
-  }
-
-  // Chạy ngay và lặp mỗi giây
-  tick();
-  timerId = setInterval(tick, 1000);
-
-  // Xử lý khi bấm nút
-  btn.addEventListener('click', () => {
-    // Nếu vẫn đang khoá thì bỏ qua (nút đã disabled, nhưng vẫn phòng hờ)
-    if (Date.now() < UNLOCK_TIME) return;
-
-    opened = !opened;
-    letter.classList.toggle('show', opened);
-    btn.textContent = opened ? '💌 Đóng lại' : '🎁 Mở món quà của em';
-
-    if (opened){
-      burstHearts(20);
-      setTimeout(() => {
-        letter.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 200);
-    }
-  });
-})();
+closeBtn.addEventListener('click', () => letterModal.classList.remove('show'));
+letterModal.addEventListener('click', (e) => {
+  if (e.target === letterModal) letterModal.classList.remove('show');
+});
 </script>
 </body>
 </html>
